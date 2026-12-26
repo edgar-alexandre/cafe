@@ -1,0 +1,83 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://scripts/MaquinaCafe.gd" type="Script" id=1]
+
+[sub_resource type="SpatialMaterial" id=1]
+albedo_color = Color( 0.78, 0.18, 0.16, 1 )
+metallic = 0.55
+roughness = 0.3
+
+[sub_resource type="SpatialMaterial" id=2]
+albedo_color = Color( 0.78, 0.8, 0.84, 1 )
+metallic = 0.85
+roughness = 0.2
+
+[sub_resource type="SpatialMaterial" id=6]
+albedo_color = Color( 0.95, 0.95, 0.98, 1 )
+roughness = 0.25
+
+[sub_resource type="SpatialMaterial" id=7]
+albedo_color = Color( 0.32, 0.14, 0.06, 1 )
+roughness = 0.2
+
+[sub_resource type="SpatialMaterial" id=8]
+albedo_color = Color( 0.2, 0.95, 0.35, 1 )
+emission_enabled = true
+emission = Color( 0.2, 0.95, 0.35, 1 )
+emission_energy = 1.4
+
+[sub_resource type="CubeMesh" id=3]
+material = SubResource( 1 )
+size = Vector3( 0.7, 0.85, 0.55 )
+
+[sub_resource type="CubeMesh" id=4]
+material = SubResource( 2 )
+size = Vector3( 0.6, 0.12, 0.45 )
+
+[sub_resource type="CylinderMesh" id=9]
+material = SubResource( 6 )
+top_radius = 0.11
+bottom_radius = 0.08
+height = 0.22
+
+[sub_resource type="CylinderMesh" id=10]
+material = SubResource( 7 )
+top_radius = 0.095
+bottom_radius = 0.075
+height = 0.18
+
+[sub_resource type="CubeMesh" id=11]
+material = SubResource( 8 )
+size = Vector3( 0.55, 0.08, 0.08 )
+
+[sub_resource type="BoxShape" id=5]
+extents = Vector3( 0.4, 0.45, 0.35 )
+
+[node name="MaquinaCafe" type="StaticBody"]
+script = ExtResource( 1 )
+
+[node name="Corpo" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0 )
+mesh = SubResource( 3 )
+
+[node name="BaseCromada" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.18 )
+mesh = SubResource( 4 )
+
+[node name="CopoVisual" type="MeshInstance" parent="."]
+visible = false
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.22 )
+mesh = SubResource( 9 )
+
+[node name="Liquido" type="MeshInstance" parent="CopoVisual"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0 )
+mesh = SubResource( 10 )
+
+[node name="BarraProgresso" type="MeshInstance" parent="."]
+visible = false
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0.28 )
+mesh = SubResource( 11 )
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0 )
+shape = SubResource( 5 )

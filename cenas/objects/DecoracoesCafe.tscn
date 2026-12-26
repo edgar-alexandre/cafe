@@ -1,0 +1,130 @@
+[gd_scene load_steps=16 format=2]
+
+[sub_resource type="SpatialMaterial" id=1]
+albedo_color = Color( 0.42, 0.24, 0.13, 1 )
+roughness = 0.72
+
+[sub_resource type="SpatialMaterial" id=2]
+albedo_color = Color( 0.58, 0.18, 0.16, 1 )
+roughness = 0.85
+
+[sub_resource type="SpatialMaterial" id=3]
+albedo_color = Color( 0.18, 0.52, 0.22, 1 )
+roughness = 0.7
+
+[sub_resource type="SpatialMaterial" id=4]
+albedo_color = Color( 0.12, 0.12, 0.14, 1 )
+metallic = 0.35
+roughness = 0.35
+
+[sub_resource type="SpatialMaterial" id=5]
+albedo_color = Color( 0.85, 0.55, 0.22, 1 )
+roughness = 0.3
+
+[sub_resource type="SpatialMaterial" id=6]
+albedo_color = Color( 0.28, 0.62, 0.48, 1 )
+roughness = 0.25
+
+[sub_resource type="SpatialMaterial" id=7]
+albedo_color = Color( 0.22, 0.14, 0.09, 1 )
+roughness = 0.65
+
+[sub_resource type="CubeMesh" id=8]
+material = SubResource( 1 )
+size = Vector3( 4.6, 0.1, 0.45 )
+
+[sub_resource type="CubeMesh" id=9]
+material = SubResource( 2 )
+size = Vector3( 4.8, 0.04, 2.8 )
+
+[sub_resource type="CylinderMesh" id=10]
+material = SubResource( 1 )
+top_radius = 0.34
+bottom_radius = 0.26
+height = 0.55
+
+[sub_resource type="SphereMesh" id=11]
+material = SubResource( 3 )
+radius = 0.42
+height = 0.72
+
+[sub_resource type="CubeMesh" id=12]
+material = SubResource( 7 )
+size = Vector3( 0.9, 0.22, 0.7 )
+
+[sub_resource type="CylinderMesh" id=13]
+material = SubResource( 4 )
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.03
+
+[sub_resource type="CylinderMesh" id=14]
+material = SubResource( 5 )
+top_radius = 0.08
+bottom_radius = 0.09
+height = 0.36
+
+[sub_resource type="CylinderMesh" id=15]
+material = SubResource( 6 )
+top_radius = 0.07
+bottom_radius = 0.08
+height = 0.32
+
+[node name="DecoracoesCafe" type="Spatial"]
+
+[node name="PrateleiraFundo" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.1, -5.55 )
+mesh = SubResource( 8 )
+
+[node name="GarrafaAmbar1" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.34, -5.55 )
+mesh = SubResource( 14 )
+
+[node name="GarrafaVerde1" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.32, -5.55 )
+mesh = SubResource( 15 )
+
+[node name="GarrafaAmbar2" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.34, -5.55 )
+mesh = SubResource( 14 )
+
+[node name="GarrafaVerde2" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 2.32, -5.55 )
+mesh = SubResource( 15 )
+
+[node name="TapeteSalao" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.02, 0.8 )
+mesh = SubResource( 9 )
+
+[node name="PlantaEsquerda" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 0, -4.8 )
+
+[node name="Vaso" type="MeshInstance" parent="PlantaEsquerda"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0 )
+mesh = SubResource( 10 )
+
+[node name="Copa" type="MeshInstance" parent="PlantaEsquerda"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0 )
+mesh = SubResource( 11 )
+
+[node name="PlantaDireita" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, -4.8 )
+
+[node name="Vaso" type="MeshInstance" parent="PlantaDireita"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0 )
+mesh = SubResource( 10 )
+
+[node name="Copa" type="MeshInstance" parent="PlantaDireita"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0 )
+mesh = SubResource( 11 )
+
+[node name="GiraDiscos" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.9, -3.1 )
+
+[node name="Caixa" type="MeshInstance" parent="GiraDiscos"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0 )
+mesh = SubResource( 12 )
+
+[node name="Disco" type="MeshInstance" parent="GiraDiscos"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.24, 0 )
+mesh = SubResource( 13 )
